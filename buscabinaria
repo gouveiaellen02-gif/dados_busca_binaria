@@ -1,0 +1,93 @@
+#include <iostream>
+
+using namespace std;
+
+void ordenarVetor(int vetor[], int tamanho) {
+	for (int i = 0; i < tamanho - 1; ++i) {
+
+		for (int j = 0; j < tamanho - i - 1; ++j) {
+
+			if (vetor[j] > vetor[j + 1]) {
+
+				int temp = vetor[j];
+				vetor[j] = vetor[j + 1];
+				vetor[j + 1] = temp;
+			}
+		}
+	}
+}
+
+int buscaBinaria(const int vetor[], int tamanho, int chave) {
+	int inicio = 0;
+	int fim = tamanho - 1;
+
+	while (inicio <= fim) {
+		int meio = inicio + (fim - inicio) / 2;
+
+
+		if (vetor[meio] == chave) {
+			return meio;
+		}
+
+
+		if (vetor[meio] < chave) {
+			inicio = meio + 1;
+		}
+
+		else {
+			fim = meio - 1;
+		}
+	}
+
+	return -1;
+}
+
+
+int main() {
+
+	const int TAMANHO = 10;
+	int meuVetor[TAMANHO] = {45, 12, 89, 3, 55, 7, 21, 60, 33, 99};
+	int valorProcurado;
+	int indiceEncontrado;
+
+	cout << "Programa de Ordenacao e Busca Binaria" << endl;
+
+
+	cout << "Vetor Original: [";
+	for (int i = 0; i < TAMANHO; ++i) {
+		cout << meuVetor[i] << (i < TAMANHO - 1 ? ", " : "");
+	}
+	cout << "]" << endl << endl;
+
+
+	cout << "Executando Ordenacao (Bubble Sort)..." << endl;
+	ordenarVetor(meuVetor, TAMANHO);
+
+
+	cout << "Vetor Ordenado: [";
+	for (int i = 0; i < TAMANHO; ++i) {
+		cout << meuVetor[i] << (i < TAMANHO - 1 ? ", " : "");
+	}
+	cout << "]" << endl << endl;
+
+
+	cout << "Digite o numero que deseja procurar no vetor: ";
+	cin >> valorProcurado;
+	cout << endl;
+
+
+	cout << "Executando Busca Binaria para o valor " << valorProcurado << "..." << endl;
+	indiceEncontrado = buscaBinaria(meuVetor, TAMANHO, valorProcurado);
+
+
+	if (indiceEncontrado != -1) {
+		cout << "O valor " << valorProcurado << " foi encontrado no indice" << indiceEncontrado << "." << endl;
+		cout << "(Verificacao: vetor[" << indiceEncontrado << "] = " << meuVetor[indiceEncontrado] << ")" << endl;
+	} else {
+		cout << "O valor " << valorProcurado << " NAO foi encontrado no vetor. (Retorno: -1)" << endl;
+	}
+
+	cout << "\nFim do Programa" << endl;
+
+	return 0;
+}
